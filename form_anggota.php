@@ -1,4 +1,5 @@
 <?php
+require_once ('auth.php');
 $status = isset($_GET["status"]) ? $_GET["status"] : "";
 ?>
 <!DOCTYPE html>
@@ -20,6 +21,8 @@ $status = isset($_GET["status"]) ? $_GET["status"] : "";
     <a href="data_anggota.php">
         <button>Melihat Data</button>
     </a>
+    
+
     
     <?php if ($status === "sukses") { ?>
         <p class="sukses">Pendaftaran anggota berhasil disimpan.</p>

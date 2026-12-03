@@ -1,5 +1,7 @@
 <?php
+session_start();
 require_once ('koneksi.php');
+require_once ('auth.php');
 
 $hasil = mysqli_query($koneksi, "SELECT * FROM anggota ORDER BY id DESC");
 
@@ -13,10 +15,15 @@ $hasil = mysqli_query($koneksi, "SELECT * FROM anggota ORDER BY id DESC");
     <title>Perpustakaan</title>
 </head>
 <body>
-    <h1>Perpustakaan</h1>
+    <h2>Selamat datang <?= $_SESSION['username']?></h2>
+    <h2>Data Anggota Perpustakaan</h2>
     <a href="form_anggota.php">
         <button>Tambah Anggota</button>
         </a>
+
+    <form action="logout.php" method="POST" style="display: inline;" onsubmit="return confirm('Yakin ingin logout?');">
+        <button type="submit">Logout</button>
+    </form>
 
     <table border = '1'>
     <thead>
@@ -55,6 +62,7 @@ $hasil = mysqli_query($koneksi, "SELECT * FROM anggota ORDER BY id DESC");
         </tr>
         <?php }; ?>
     </tbody>
+
     </table>
 </body>
 </html>
